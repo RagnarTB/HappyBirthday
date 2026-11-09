@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Ani!</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ff9ebb, #d4f0f0);
+            color: #4a3b4c;
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .container {
+            max-width: 1700px;
+            width: 95%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #c71585;
+            margin-bottom: 2px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: #5c4b69;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Área central compacta y centrada para TV */
+        .stage-area {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Foto central */
+        .main-photo-card {
+            position: absolute;
+            width: 340px;
+            height: 390px;
+            background: #ffffff;
+            padding: 15px 15px 40px 15px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(199, 21, 133, 0.3);
+            border: 4px solid #fff0f5;
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 0;
+            transform: scale(0.5);
+            z-index: 10;
+        }
+
+        .main-photo-card.active {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Coordenadas ajustadas para pantallas grandes de TV */
+        .main-photo-card.docked {
+            opacity: 0.9;
+            transform: var(--dock-transform) scale(0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            z-index: 5;
+        }
+
+        .main-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        #content-wrapper {
+            transition: opacity 1.5s ease;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Bloque de Amarfilia optimizado en tamaño */
+        .definition-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 12px 25px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+            border: 2px solid #ffb6c1;
+            max-width: 800px;
+        }
+
+        .definition-box h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.1rem;
+            color: #ff1493;
+        }
+
+        .definition-box p {
+            font-size: 1.1rem;
+            color: #554257;
+            font-weight: 500;
+        }
+
+        /* Destellos mágicos de fondo */
+        .sparkle {
+            position: absolute;
+            background: white;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: sparkleAnim 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1) rotate(180deg);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="main-container">
+        <div id="content-wrapper">
+            <header>
+                <h1>¡Felices 24 Años, Ani Fernández Medina!</h1>
+                <p>La reina de mi vida entera 👑🌸</p>
+            </header>
+
+            <div class="stage-area" id="stage">
+                <!-- Se generan dinámicamente las fotos -->
+            </div>
+
+            <div class="definition-box">
+                <h2>Am·ar·fi·lia</h2>
+                <p>FELIZ CUMPLEAÑOS MI AMOR</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="sparkles-container"></div>
+
+    <script>
+        const totalPhotos = 8;
+        // Posiciones laterales perfectamente calculadas para pantallas de alta resolución/TV
+        const dockedTransforms = [
+            'translate(-620px, -90px) rotate(-8deg)',
+            'translate(-600px, 90px) rotate(6deg)',
+            'translate(-400px, -130px) rotate(-4deg)',
+            'translate(-380px, 110px) rotate(8deg)',
+            'translate(400px, -130px) rotate(5deg)',
+            'translate(380px, 110px) rotate(-7deg)',
+            'translate(620px, -90px) rotate(7deg)',
+            'translate(600px, 90px) rotate(-5deg)'
+        ];
+
+        let currentIndex = 0;
+        let photoElements = [];
+
+        // Inicia automáticamente al cargar la página sin clics
+        window.onload = function () {
+            initPhotos();
+            runAnimation();
+            setInterval(createSparkle, 300);
+        };
+
+        function initPhotos() {
+            const stage = document.getElementById('stage');
+            stage.innerHTML = '';
+            photoElements = [];
+
+            for (let i = 1; i <= totalPhotos; i++) {
+                const card = document.createElement('div');
+                card.className = 'main-photo-card';
+                card.style.setProperty('--dock-transform', dockedTransforms[i - 1]);
+
+                const img = document.createElement('img');
+                img.src = `${i}.jpg`;
+                img.alt = `Foto ${i}`;
+
+                card.appendChild(img);
+                stage.appendChild(card);
+                photoElements.push(card);
+            }
+        }
+
+        function runAnimation() {
+            if (currentIndex < totalPhotos) {
+                const currentCard = photoElements[currentIndex];
+                currentCard.classList.add('active');
+
+                setTimeout(() => {
+                    currentCard.classList.remove('active');
+                    currentCard.classList.add('docked');
+                    currentIndex++;
+                    setTimeout(runAnimation, 600);
+                }, 3000);
+
+            } else {
+                setTimeout(() => {
+                    const wrapper = document.getElementById('content-wrapper');
+                    wrapper.style.opacity = '0'; // Se desvanece todo suavemente
+
+                    setTimeout(() => {
+                        currentIndex = 0;
+                        initPhotos();
+                        wrapper.style.opacity = '1'; // Vuelve a aparecer limpio
+                        runAnimation();
+                    }, 1500);
+
+                }, 4000);
+            }
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+
+            const size = Math.random() * 20 + 10;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+
+            document.getElementById('sparkles-container').appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+
+</html>
